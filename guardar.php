@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Obtener los datos del formulario
 $nombre = $_POST['nombre'] ?? '';
 $marca = $_POST['marca'] ?? '';
+$categoria = $_POST['categoria'] ?? '';
 $cantidad = $_POST['cantidad'] ?? '';
 $precio = $_POST['precio'] ?? '';
 
@@ -18,6 +19,7 @@ $precio = $_POST['precio'] ?? '';
 if (
     !is_string($nombre) ||
     !is_string($marca) ||
+    !is_string($categoria) ||
     !is_string($cantidad) ||
     !is_string($precio)
 ) {
@@ -28,6 +30,7 @@ if (
 // Eliminar espacios innecesarios
 $nombre = trim($nombre);
 $marca = trim($marca);
+$categoria = trim($categoria);
 $cantidad = trim($cantidad);
 $precio = trim($precio);
 
@@ -35,6 +38,7 @@ $precio = trim($precio);
 if (
     $nombre === '' ||
     $marca === '' ||
+    $categoria === '' ||
     $cantidad === '' ||
     $precio === ''
 ) {
@@ -51,6 +55,12 @@ if (!validarNombreProducto($nombre)) {
 // Validar la marca del producto
 if (!validarMarcaProducto($marca)) {
     header('Location: index.php?estado=marca_invalida');
+    exit;
+}
+
+// Validar la categoría del producto
+if (!validarCategoriaProducto($categoria)) {
+    header('Location: index.php?estado=categoria_invalida');
     exit;
 }
 
@@ -71,13 +81,14 @@ if (
 
 // Guardar en la base de datos
 $sentencia = $conexion->prepare(
-    'INSERT INTO productos (nombre, marca, cantidad, precio)
-     VALUES (:nombre, :marca, :cantidad, :precio)'
+    'INSERT INTO productos (nombre, marca, categoria, cantidad, precio)
+     VALUES (:nombre, :marca, :categoria, :cantidad, :precio)'
 );
 
 $sentencia->execute([
     'nombre' => $nombre,
     'marca' => $marca,
+    'categoria' => $categoria,
     'cantidad' => (int) $cantidad,
     'precio' => $precio
 ]);

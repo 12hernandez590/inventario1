@@ -7,6 +7,7 @@ try {
             id,
             nombre,
             marca,
+            categoria,
             cantidad,
             precio,
             fecharegistro
@@ -71,7 +72,7 @@ $estado = $_GET['estado'] ?? '';
             <h2>Registrar producto</h2>
 
             <p class="descripcion">
-                Escriba el nombre, la marca, la cantidad y el precio del producto.
+                Escriba el nombre, la marca, la categoría, la cantidad y el precio del producto.
             </p>
 
             <?php if ($estado === 'guardado'): ?>
@@ -134,6 +135,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'categoria_invalida'): ?>
+                <div class="mensaje error">
+                    La categoría debe tener entre 2 y 50 caracteres.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar.php" method="POST">
 
                 <div class="campo">
@@ -165,6 +172,22 @@ $estado = $_GET['estado'] ?? '';
                         minlength="2"
                         maxlength="25"
                         placeholder="Ejemplo: Samsung"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">
+                        Categoría del producto
+                    </label>
+
+                    <input
+                        type="text"
+                        id="categoria"
+                        name="categoria"
+                        minlength="2"
+                        maxlength="50"
+                        placeholder="Ejemplo: Electrónica"
                         required
                     >
                 </div>
@@ -238,7 +261,7 @@ $estado = $_GET['estado'] ?? '';
                     id="buscar-producto"
                     class="buscador"
                     type="text"
-                    placeholder="Busca por nombre, marca, ID, cantidad, estado o fecha..."
+                    placeholder="Busca por nombre, marca, categoría, ID, cantidad, estado o fecha..."
                     aria-label="Buscar productos"
                 >
 
@@ -261,6 +284,7 @@ $estado = $_GET['estado'] ?? '';
                             <th>ID</th>
                             <th>Producto</th>
                             <th>Marca</th>
+                            <th>Categoría</th>
                             <th>Cantidad</th>
                             <th>Precio</th>
                             <th>Estado</th>
@@ -274,7 +298,7 @@ $estado = $_GET['estado'] ?? '';
                         <?php if (count($productos) === 0): ?>
 
                             <tr>
-                                <td colspan="7" class="sin-registros">
+                                <td colspan="8" class="sin-registros">
                                     No hay productos registrados.
                                 </td>
                             </tr>
@@ -299,6 +323,7 @@ $estado = $_GET['estado'] ?? '';
                                     $producto['id'] . ' ' .
                                     $producto['nombre'] . ' ' .
                                     $producto['marca'] . ' ' .
+                                    $producto['categoria'] . ' ' .
                                     $producto['cantidad'] . ' ' .
                                     $estadoLabel . ' ' .
                                     $producto['fecharegistro']
@@ -341,6 +366,20 @@ $estado = $_GET['estado'] ?? '';
                                     <?php
                                     echo htmlspecialchars(
                                         $producto['marca'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+                                    ?>
+
+                                </td>
+
+                                <!-- CATEGORIA DEL PRODUCTO -->
+
+                                <td>
+
+                                    <?php
+                                    echo htmlspecialchars(
+                                        $producto['categoria'],
                                         ENT_QUOTES,
                                         'UTF-8'
                                     );
@@ -546,7 +585,7 @@ $estado = $_GET['estado'] ?? '';
                 filaVacia.id = 'fila-sin-resultados';
 
                 filaVacia.innerHTML =
-                    '<td colspan="7" class="sin-registros">No se encontraron productos que coincidan con la búsqueda.</td>';
+                    '<td colspan="8" class="sin-registros">No se encontraron productos que coincidan con la búsqueda.</td>';
 
                 document.getElementById('tbody-productos').appendChild(
                     filaVacia

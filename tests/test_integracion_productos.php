@@ -22,20 +22,26 @@ try {
 
     $nombre = 'Prueba';
     $marca = 'Logitech';
+    $categoria = 'Accesorios';
     $cantidad = 5;
 
     if (!validarMarcaProducto($marca)) {
         throw new Exception('La marca válida fue rechazada.');
     }
 
+    if (!validarCategoriaProducto($categoria)) {
+        throw new Exception('La categoría válida fue rechazada.');
+    }
+
     $consulta = $conexion->prepare(
-        'INSERT INTO productos (nombre, marca, cantidad)
-         VALUES (:nombre, :marca, :cantidad)'
+        'INSERT INTO productos (nombre, marca, categoria, cantidad)
+         VALUES (:nombre, :marca, :categoria, :cantidad)'
     );
 
     $consulta->execute([
         'nombre' => $nombre,
         'marca' => $marca,
+        'categoria' => $categoria,
         'cantidad' => $cantidad
     ]);
 
@@ -44,7 +50,7 @@ try {
     echo "Correcto: inserción realizada. ID: $id" . PHP_EOL;
 
     $consulta = $conexion->prepare(
-        'SELECT nombre, marca, cantidad
+        'SELECT nombre, marca, categoria, cantidad
          FROM productos
          WHERE id = :id'
     );
@@ -57,6 +63,7 @@ try {
         $producto !== false
         && $producto['nombre'] === $nombre
         && $producto['marca'] === $marca
+        && $producto['categoria'] === $categoria
         && (int) $producto['cantidad'] === $cantidad
     ) {
         echo "CORRECTO: producto recuperado con los datos esperados."

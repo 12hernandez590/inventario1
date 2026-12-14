@@ -28,3 +28,11 @@ function validarMarcaProducto(string $marca): bool
     return mb_strlen($marca, 'UTF-8') >= 2
         && mb_strlen($marca, 'UTF-8') <= 25;
 }
+
+function validarCategoriaProducto(string $categoria): bool
+{
+    $categoria = trim($categoria);
+
+    return mb_strlen($categoria, 'UTF-8') >= 2
+        && mb_strlen($categoria, 'UTF-8') <= 50;
+}
