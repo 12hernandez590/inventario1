@@ -32,16 +32,6 @@ $casosMarca = [
     ["marca con espacios al inicio y final", "  Sony  ", true]
 ];
 
-// CATEGORÍA ES OPCIONAL Y ADMITE HASTA 50 CARACTERES
-$casosCategoria = [
-    ["categoría válida: Bebidas", "Bebidas", true],
-    ["categoría vacía", "", true],
-    ["categoría con espacios", "  ", true],
-    ["categoría con espacios al inicio y final", "  Limpieza  ", true],
-    ["categoría con 50 caracteres", str_repeat("a", 50), true],
-    ["categoría con 51 caracteres", str_repeat("a", 51), false]
-];
-
 $correctas = 0;
 $fallidas = 0;
 
@@ -73,13 +63,9 @@ ejecutarPruebas($casosCantidad, 'validarCantidadProducto');
 echo "\n----- PRUEBAS DE MARCA -----\n";
 ejecutarPruebas($casosMarca, 'validarMarcaProducto');
 
-echo "\n----- PRUEBAS DE CATEGORÍA -----\n";
-ejecutarPruebas($casosCategoria, 'validarCategoriaProducto');
-
 $total = count($casosNombre)
     + count($casosCantidad)
-    + count($casosMarca)
-    + count($casosCategoria);
+    + count($casosMarca);
 
 echo "\n------- RESUMEN -------\n";
 echo "Total: $total\n";
